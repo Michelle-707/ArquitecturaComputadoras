@@ -1,1 +1,31 @@
+# Inicializacion
+li $1, 0
+li $2, 1
+li $3, 7
+
+# Casos iniciales
+beq $3, $0, caso0
+li $4, 1
+beq $3, $4, caso1
+
+# Preparar contador
+sub $3, $3, $4
+
+# Bucle Fibonacci
+ciclo:
+add $5, $1, $2
+add $1, $0, $2
+add $2, $0, $5
+sub $3, $3, $4
+beq $3, $0, fin
+beq $0, $0, ciclo
+
+caso0:
+add $5, $0, $1
+beq $0, $0, fin
+
+caso1:
+add $5, $0, $2
+
+fin:
 
